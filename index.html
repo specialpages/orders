@@ -534,13 +534,7 @@ async function trackOrder(silent=false){
     const currentIndex=steps.findIndex(step=>step[0]===status);
     const statusLabels={new:'New',paid:'Payment confirmed',in_progress:'In progress',completed:'Completed'};
     const displayStatus=statusLabels[status]||rawStatus.replace(/[_-]+/g,' ').replace(/\\b\\w/g,ch=>ch.toUpperCase());
-    result.innerHTML='<div class="track-id">Order '+String(o.order_id).slice(0,8).toUpperCase()+'</div>'+
-      '<div class="track-idline">Order status · <strong>'+displayStatus+'</strong><span class="track-live">LIVE STATUS</span></div>'+
-      '<div class="track-timeline">'+steps.map((step,i)=>{
-        const state=currentIndex<0?'pending':i<currentIndex?'done':i===currentIndex?'current':'pending';
-        const note=state==='pending'?'Waiting for this step':step[3];
-        return '<div class="track-step '+state+'"><div class="track-dot">'+step[1]+'</div><div><h4>'+step[2]+'</h4><p>'+note+'</p></div><span class="track-step-state">'+(state==='done'?'Completed':state==='current'?'Current':'Upcoming')+'</span></div>';
-      }).join('')+'</div><p class="track-refresh-note">Status refreshes automatically while this page is open.</p>';
+    result.innerHTML='<div class="track-idline">Order status: <strong>'+displayStatus+'</strong></div>';
     if(status==='completed'&&trackedOrderTimer){clearInterval(trackedOrderTimer);trackedOrderTimer=null;}
   }catch(e){
     console.error(e);
