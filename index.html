@@ -522,19 +522,22 @@ async function trackOrder(silent=false){
       if(trackedOrderTimer){clearInterval(trackedOrderTimer);trackedOrderTimer=null;}
       return;
     }
-    const status=String(o.order_status||'new').toLowerCase();
+    const rawStatus=String(o.order_status??o.status??'new').trim().toLowerCase();
+    const statusAliases={ready:'completed',complete:'completed',inprogress:'in_progress','in progress':'in_progress','payment confirmed':'paid'};
+    const status=statusAliases[rawStatus]||rawStatus;
     const steps=[
       ['new','📝','Order received','Your request has been received.'],
       ['paid','💰','Payment confirmed','Your payment has been confirmed.'],
       ['in_progress','🛠️','Creating your SpecialPage','We’re bringing your page to life. ✨'],
       ['completed','✅','SpecialPage ready','Your SpecialPage is ready! 🎉']
     ];
-    const currentIndex=Math.max(0,steps.findIndex(step=>step[0]===status));
+    const currentIndex=steps.findIndex(step=>step[0]===status);
     const statusLabels={new:'New',paid:'Payment confirmed',in_progress:'In progress',completed:'Completed'};
+    const displayStatus=statusLabels[status]||rawStatus.replace(/[_-]+/g,' ').replace(/\\b\\w/g,ch=>ch.toUpperCase());
     result.innerHTML='<div class="track-id">Order '+String(o.order_id).slice(0,8).toUpperCase()+'</div>'+
-      '<div class="track-idline">Current status · <strong>'+((statusLabels[status])||'New')+'</strong><span class="track-live">LIVE STATUS</span></div>'+
+      '<div class="track-idline">Order status · <strong>'+displayStatus+'</strong><span class="track-live">LIVE STATUS</span></div>'+
       '<div class="track-timeline">'+steps.map((step,i)=>{
-        const state=i<currentIndex?'done':i===currentIndex?'current':'pending';
+        const state=currentIndex<0?'pending':i<currentIndex?'done':i===currentIndex?'current':'pending';
         const note=state==='pending'?'Waiting for this step':step[3];
         return '<div class="track-step '+state+'"><div class="track-dot">'+step[1]+'</div><div><h4>'+step[2]+'</h4><p>'+note+'</p></div><span class="track-step-state">'+(state==='done'?'Completed':state==='current'?'Current':'Upcoming')+'</span></div>';
       }).join('')+'</div><p class="track-refresh-note">Status refreshes automatically while this page is open.</p>';
