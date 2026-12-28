@@ -235,6 +235,68 @@ body:before{opacity:.16;background-image:linear-gradient(#d7c18b0b 1px,transpare
  .auth-card .curved-shape,.auth-card .curved-shape2{animation:none;opacity:0;transition:none}
 }
 
+
+/* Unified SpecialPages visual system across login, dashboard, orders and modals */
+:root{
+ --bg:#06110d;--panel:#0b2119;--panel2:#103326;--line:#c5a45c55;
+ --text:#f7f3e8;--muted:#b5c1b7;--blue:#dfc27c;--blue2:#b98e4b;
+ --green:#91d7a8;--amber:#e8c77b;--red:#f39a9a;
+}
+body{background:radial-gradient(ellipse at 12% 0%,#17604455,transparent 36%),radial-gradient(ellipse at 90% 20%,#b98e4b22,transparent 30%),#06110d;color:#f7f3e8}
+.top{background:rgba(4,24,17,.82);border-bottom:1px solid #d8bd7b35}
+main{color:#f7f3e8}
+.heading h1{color:#f7f1df}
+.heading p,.muted{color:#b5c1b7}
+.kicker{color:#e1c47b}
+.heading:after{background:#0c3022aa;border-color:#d8bd7b55;color:#e5d39e}
+.box,.order,.statCard,.tools,.detailsModal,.notificationPanel,.newAlert{
+ background:linear-gradient(145deg,rgba(17,58,42,.88),rgba(5,25,18,.88));
+ border:1px solid rgba(216,189,123,.32);
+ box-shadow:0 22px 65px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.08);
+ backdrop-filter:blur(22px) saturate(145%);
+}
+.order:hover{border-color:#e0c477aa}
+.statCard{background:linear-gradient(145deg,rgba(21,65,47,.9),rgba(7,31,22,.92))}
+.statCard small,.paymentLabel,.orderStatus label,.meta small,.detailsItem small{color:#c7b98d}
+.statCard b{color:#f0d994}
+.statCard.alert b{color:#f1a0a0}
+.tools input,.tools select,.field input,.statusSelect,.deliveryRow input{
+ background:rgba(3,20,14,.82);border:1px solid #d8bd7b40;color:#f7f3e8
+}
+.tools input::placeholder,.field input::placeholder,.deliveryRow input::placeholder{color:#91a398}
+.tools input:focus,.tools select:focus,.field input:focus,.statusSelect:focus,.deliveryRow input:focus{
+ border-color:#e1c47b;box-shadow:0 0 0 3px #d8bd7b20
+}
+.btn{background:rgba(245,239,220,.07);border:1px solid #d8bd7b55;color:#f7f1df}
+.btn:hover{background:rgba(245,239,220,.14);border-color:#e7ce8d}
+.primary{background:linear-gradient(135deg,#e6cc87,#ad843d);border-color:#e8cf91;color:#14241b}
+.primary:hover{background:linear-gradient(135deg,#f2dda2,#c49a50);color:#14241b}
+.pill{background:#d8bd7b18;border-color:#d8bd7b55;color:#f0d994}
+.meta div,.detailsItem,.detailsMessage,.deliveryBox,.couponSummary,.status{
+ background:rgba(3,20,14,.68);border-color:#d8bd7b30;color:#e9e5d8
+}
+.message{border-color:#d8bd7b30;color:#d8ded5}
+.message b{color:#f6e4b3}
+.files a{background:#17402e;border-color:#d8bd7b55;color:#f0d994}
+.files a:hover{background:#20533a}
+.orderId{color:#e5ca83}
+.paid,.deliverySaved{color:#9be0ae}
+.unpaid{color:#f3a1a1}
+.deleteBtn{background:#401d22;border-color:#a95d65;color:#ffc0c0}
+.priorityBtn.active{background:#5b48265c;color:#f5d88d;border-color:#d8b969}
+.order.priorityOrder{border-color:#d8b969aa}
+.detailsOverlay{background:rgba(1,10,7,.82);backdrop-filter:blur(16px)}
+.detailsModal{background:linear-gradient(145deg,#103326f5,#061b13f5);border-color:#d8bd7b70}
+.detailsTop{border-color:#d8bd7b35}
+.newAlert{background:linear-gradient(135deg,#164c35,#0a261b);border-color:#a5d9ad70}
+.notificationPanel{background:linear-gradient(135deg,#123b2a,#071d15);border-color:#d8bd7b40}
+.browserNotice{color:#aebdb2}
+.browserNotice button{color:#e5cb86}
+.orderStatus select option,.tools select option{background:#0b2119;color:#f7f3e8}
+@media(max-width:650px){
+ .order,.statCard,.tools,.detailsModal{backdrop-filter:blur(16px)}
+}
+
 </style>
 </head>
 <body>
