@@ -28,7 +28,7 @@
 .proof:nth-child(3){left:24%;top:34%;rotate:-1deg;animation-delay:.24s}
 @keyframes drop{from{translate:0 50px;opacity:0}to{translate:0 0;opacity:1}}
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:0}.hero-copy{padding-bottom:40px}.proofs{min-height:0;height:118vw;max-height:620px}}
-.make{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(30px,5vw,80px);align-items:start}
+.make{display:block}
 .index{border-top:3px solid var(--ink)}
 .row{display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .row h3{font-size:clamp(1.8rem,3.6vw,3rem)}
@@ -37,9 +37,7 @@
 .row img{display:none}
 .row:hover .go,.row:focus-visible .go{background:var(--blue);border-color:var(--blue);color:#fff}
 .row:hover h3{color:var(--blue)}
-.peek{position:sticky;top:100px;background:var(--white);padding:10px;rotate:1.5deg;box-shadow:0 20px 50px #0e102026}
-.peek img{width:100%;aspect-ratio:4/5}.peek p{padding-top:8px}
-@media(max-width:900px){.make{grid-template-columns:1fr}.peek{display:none}.row img{display:block;grid-column:1/-1;width:100%;aspect-ratio:16/11;object-fit:cover;object-position:center;margin-bottom:14px}.row .go{grid-row:2/4}}
+@media(max-width:900px){.make{grid-template-columns:1fr}.row .go{grid-row:1;grid-column:2}}
 .work{background:var(--ink);color:var(--white)}
 .reel{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 22px;margin:0 calc(var(--pad) * -1);scroll-padding:0 var(--pad);scrollbar-color:var(--lime) #ffffff14}
 .reel a{flex:0 0 min(560px,84vw);scroll-snap-align:start;text-decoration:none}
@@ -131,8 +129,15 @@
 </div>
 </section>
 <section class="pad" id="categories">
-<div class="head"><h2>What can we make for you?</h2><p>Pick the closest one. The designs shown are sample concepts for made-up names, and yours is designed around your own.</p></div>
-<div class="make"><div class="index"><a class="row" href="category.html?type=business" data-img="assets/concepts/business.jpg" data-name="Northline Builders"><img src="assets/concepts/business.jpg" alt="Concept design: Northline Builders" loading="lazy"><div><h3>Business</h3><p>Companies, startups, services and local shops.</p></div><span class="go" aria-hidden="true">→</span></a><a class="row" href="category.html?type=restaurant" data-img="assets/concepts/restaurant.jpg" data-name="Saffron &amp; Smoke"><img src="assets/concepts/restaurant.jpg" alt="Concept design: Saffron &amp; Smoke" loading="lazy"><div><h3>Restaurants &amp; cafés</h3><p>Menus, photos, opening hours and table requests.</p></div><span class="go" aria-hidden="true">→</span></a><a class="row" href="category.html?type=brand" data-img="assets/concepts/brand.jpg" data-name="Mira Vale"><img src="assets/concepts/brand.jpg" alt="Concept design: Mira Vale" loading="lazy"><div><h3>Brands &amp; stores</h3><p>Product showcases for fashion, beauty and lifestyle.</p></div><span class="go" aria-hidden="true">→</span></a><a class="row" href="category.html?type=portfolio" data-img="assets/concepts/portfolio.jpg" data-name="Ari Sen"><img src="assets/concepts/portfolio.jpg" alt="Concept design: Ari Sen" loading="lazy"><div><h3>Portfolios</h3><p>Your work, your skills and a way to reach you.</p></div><span class="go" aria-hidden="true">→</span></a><a class="row" href="category.html?type=events" data-img="assets/concepts/events.jpg" data-name="Zoya &amp; Rayan"><img src="assets/concepts/events.jpg" alt="Concept design: Zoya &amp; Rayan" loading="lazy"><div><h3>Events</h3><p>Invitations for weddings, birthdays and gatherings.</p></div><span class="go" aria-hidden="true">→</span></a><a class="row" href="category.html?type=healthcare" data-img="assets/concepts/healthcare.jpg" data-name="Clearwell Clinic"><img src="assets/concepts/healthcare.jpg" alt="Concept design: Clearwell Clinic" loading="lazy"><div><h3>Health &amp; wellness</h3><p>Clear service information for clinics and practitioners.</p></div><span class="go" aria-hidden="true">→</span></a></div><figure class="peek"><img id="peekImg" src="assets/concepts/business.jpg" alt=""><p class="mono" id="peekName">Concept: Northline Builders</p></figure></div>
+<div class="head"><h2>What can we make for you?</h2><p>Choose a category to explore what we can create.</p></div>
+<div class="make"><div class="index">
+<a class="row" href="category.html?type=business"><h3>Business</h3><span class="go" aria-hidden="true">→</span></a>
+<a class="row" href="category.html?type=restaurant"><h3>Restaurants &amp; cafés</h3><span class="go" aria-hidden="true">→</span></a>
+<a class="row" href="category.html?type=brand"><h3>Brands &amp; stores</h3><span class="go" aria-hidden="true">→</span></a>
+<a class="row" href="category.html?type=portfolio"><h3>Portfolios</h3><span class="go" aria-hidden="true">→</span></a>
+<a class="row" href="category.html?type=events"><h3>Events</h3><span class="go" aria-hidden="true">→</span></a>
+<a class="row" href="category.html?type=healthcare"><h3>Health &amp; wellness</h3><span class="go" aria-hidden="true">→</span></a>
+</div></div>
 </section>
 <section class="pad work" id="work">
 <div class="head"><h2>Made by SpecialPages.</h2><p>Our own live projects. Swipe or scroll sideways, then open any of them.</p></div>
@@ -513,12 +518,6 @@ updatePreview();
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}});
  }
 })();
-</script>
-<script>
-document.querySelectorAll('.row').forEach(function(r){
-  function show(){document.getElementById('peekImg').src=r.dataset.img;document.getElementById('peekName').textContent='Concept: '+r.dataset.name;}
-  r.addEventListener('mouseenter',show);r.addEventListener('focus',show);
-});
 </script>
 </body>
 </html>
