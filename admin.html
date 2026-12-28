@@ -394,6 +394,35 @@ main{color:#f7f3e8}
 .refMain{min-width:0;background:#f7f8fc;padding:24px 26px 38px}.refMain .dashTopline{margin:0 0 20px}.refMain .dashTitle{color:#25293e;font-size:clamp(25px,3vw,35px)}.refMain .dashLead{color:#9298a8}.refMain .dashActions{display:flex;gap:8px}.refMain .dashStatGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.refMain .dashMetric{background:#fff;border:1px solid #e9ebf2;border-radius:13px;padding:15px;box-shadow:0 3px 12px #17254a08}.refMain .metricHead{color:#858b9b;font-size:10px}.refMain .metricIcon{background:#eff0ff;color:#4c4fd3}.refMain .dashMetric strong{color:#25293e;font-size:26px}.refMain .dashMetric small{color:#a0a5b2}.refMain .dashAnalytics{grid-template-columns:minmax(0,1.6fr) minmax(220px,.8fr);gap:12px;margin-top:13px}.refMain .dashPanel{background:#fff;border:1px solid #e9ebf2;border-radius:14px;box-shadow:0 3px 12px #17254a08}.refMain .panelEyebrow{color:#6669dc}.refMain .dashPanel h2,.refMain .ordersSectionHead h2{color:#292d42}.refMain .dashPanel p,.refMain .ordersSectionHead p{color:#9ba0ae}.refMain .panelTag{background:#f5f6fb;color:#858b9b}.refMain .chartSummary strong{color:#292d42}.refMain .chartSummary span{color:#9ba0ae}.refMain .pipelineBreakdown .pipelineRow{color:#6f7689}.refMain .ordersSection{margin-top:22px;background:#ffffff;border:1px solid #e9ebf2;border-radius:14px;box-shadow:0 3px 12px #17254a08}.refMain .ordersSectionHead .panelEyebrow{color:#5558c9}.refMain .ordersSectionHead h2{color:#292d42}.refMain .ordersSectionHead p{color:#858b9b}.refMain .tools{background:#fff;border:1px solid #e9ebf2;border-radius:12px;padding:10px;box-shadow:none}.refMain .tools input,.refMain .tools select{background:#fafbfe;border-color:#eaecf2;color:#4d5366}.refMain .order{background:#fff;border:1px solid #e9ebf2;box-shadow:0 4px 14px #17254a08;color:#34394d}.refMain .order h3{color:#25293e}.refMain .meta div,.refMain .detailsItem,.refMain .detailsMessage,.refMain .deliveryBox,.refMain .couponSummary{background:#fafbfe;border-color:#edf0f5;color:#555d70}.refMain .meta span{color:#42495d}.refMain .meta small,.refMain .paymentLabel,.refMain .orderStatus label{color:#9298a8}.refMain .btn{background:#f5f6fb;border-color:#e5e8f0;color:#4c5368}.refMain .primary{background:#3034dc;border-color:#3034dc;color:white}.refMain .pill{background:#eff0ff;border-color:#e0e1ff;color:#4e50c8}.refMain .files a{background:#f2f3ff;border-color:#e2e3ff;color:#4e50c8}.refMain .statusSelect,.refMain .deliveryRow input{background:#fff;border-color:#e5e8f0;color:#454b60}.refMain .newAlert{background:#eff8f2;border-color:#d8ecdf;color:#326a49}.refMain .notificationPanel{background:#fff;color:#34394d}.refMain .browserNotice{color:#969cac}
 @media(max-width:950px){.referenceDashboard{grid-template-columns:175px minmax(0,1fr)}.refMain{padding:18px}.refMain .dashStatGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.refMain .dashAnalytics{grid-template-columns:1fr}}
 @media(max-width:650px){.referenceDashboard{grid-template-columns:1fr}.refSidebar{display:none}.refMain{padding:15px 11px}.refMain .dashTopline{align-items:flex-start;flex-direction:column}.refMain .dashActions{width:100%}.refMain .dashStatGrid{gap:8px}.refMain .dashMetric{padding:12px}.refMain .dashMetric strong{font-size:22px}.refMain .tools{grid-template-columns:1fr}.refMain .ordersSectionHead{align-items:flex-start}}
+
+/* Customer order cards: align with the light analytics dashboard */
+#dashboard .order{
+ background:#ffffff!important;
+ color:#252a3a!important;
+ border:1px solid #e7e9f1!important;
+ box-shadow:0 5px 18px rgba(31,41,71,.06)!important;
+}
+#dashboard .order:hover{border-color:#cfd3e5!important}
+#dashboard .order h3{color:#252a3a!important}
+#dashboard .order .muted{color:#747b8d!important}
+#dashboard .order .pill{background:#eef0ff!important;border:1px solid #dfe2ff!important;color:#5558b8!important}
+#dashboard .order .orderId{color:#77708b!important}
+#dashboard .order .meta div{background:#f8f9fc!important;border:1px solid #e4e7ef!important}
+#dashboard .order .meta small{color:#7b8192!important}
+#dashboard .order .meta span{color:#30364a!important}
+#dashboard .order .message{border-color:#e7e9f0!important;color:#555d70!important}
+#dashboard .order .message b{color:#30364a!important}
+#dashboard .order .payment,#dashboard .order .orderStatus{border-color:#e7e9f0!important;color:#343a4d!important}
+#dashboard .order .paymentLabel{color:#777f91!important}
+#dashboard .order .orderStatus select,#dashboard .order .statusSelect{background:#f7f8fc!important;color:#30364a!important;border:1px solid #dfe3ed!important}
+#dashboard .order .deliveryRow{background:#f7f8fc!important;border:1px solid #e3e6ef!important}
+#dashboard .order .deliveryRow input{background:#ffffff!important;color:#30364a!important;border:1px solid #dfe3ed!important}
+#dashboard .order .files{color:#5e6679!important}
+#dashboard .order .files a{color:#4e55c8!important}
+#dashboard .order .btn:not(.danger){background:#f1f2f8!important;color:#34394d!important;border:1px solid #e0e3ed!important}
+#dashboard .order .btn.primary{background:#4b4fe0!important;color:#ffffff!important;border-color:#4b4fe0!important}
+#dashboard .order .btn.danger{background:#fff1f1!important;color:#b42332!important;border-color:#f3d1d4!important}
+
 </style>
 </head>
 <body>
