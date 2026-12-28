@@ -297,6 +297,51 @@ main{color:#f7f3e8}
  .order,.statCard,.tools,.detailsModal{backdrop-filter:blur(16px)}
 }
 
+
+/* Keep the login composition and dashboard composition deliberately distinct.
+   Both share the SpecialPages emerald / porcelain / gold design language. */
+#loginBox.auth-card{
+ display:grid;grid-template-columns:56% 44%;width:min(780px,100%);max-width:780px;
+ min-height:460px;padding:0;margin:64px auto 70px;overflow:hidden;
+ border-radius:23px;background:#09251f;
+}
+#dashboard{
+ display:block;
+}
+#dashboard .statsGrid{margin:0 0 20px;gap:14px}
+#dashboard .statCard{
+ border-radius:18px;padding:19px 18px;
+ background:linear-gradient(155deg,rgba(21,70,49,.9),rgba(6,29,20,.9));
+ border:1px solid rgba(216,189,123,.34);
+ box-shadow:0 14px 38px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.09);
+}
+#dashboard .statCard b{display:block;margin-top:2px}
+#dashboard .tools{
+ padding:14px;border-radius:17px;
+ background:rgba(8,31,22,.72);border:1px solid rgba(216,189,123,.3);
+}
+#dashboard .order{
+ border-radius:19px;padding:21px;
+ background:linear-gradient(145deg,rgba(16,54,38,.9),rgba(5,24,17,.94));
+ border:1px solid rgba(216,189,123,.32);
+ box-shadow:0 16px 42px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.07);
+}
+#dashboard .order h3{color:#f6f0df}
+#dashboard .meta{gap:11px}
+#dashboard .meta div{background:rgba(2,17,12,.56);border-radius:12px}
+#dashboard .payment,#dashboard .orderStatus{border-color:rgba(216,189,123,.22)}
+#dashboard .bar{margin-bottom:20px}
+#dashboard .bar>div:first-child b{color:#e7ca83}
+#dashboard .newAlert,#dashboard .notificationPanel{border-radius:15px}
+#dashboard .tools input,#dashboard .tools select{border-radius:11px}
+#dashboard .order .btn{border-radius:10px}
+@media(max-width:720px){
+ #loginBox.auth-card{grid-template-columns:minmax(0,1fr);width:100%;min-height:0;margin:28px auto 45px}
+ #dashboard .statsGrid{gap:8px}
+ #dashboard .statCard{padding:13px;border-radius:14px}
+ #dashboard .order{padding:14px;border-radius:15px}
+}
+
 </style>
 </head>
 <body>
