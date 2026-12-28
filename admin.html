@@ -104,6 +104,68 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
  .meta div{grid-template-columns:1fr;gap:4px}
  .payment .btn,.orderStatus .btn{padding:10px 8px}
 }
+
+/* Glassmorphism admin refresh — preserve existing dashboard behaviour */
+:root{
+ --bg:#050b0a;--panel:#0b1714;--panel2:#10231d;--line:#b99a5038;
+ --text:#f4f1e8;--muted:#a8b4aa;--blue:#d9b86b;--blue2:#b58a3b;
+ --green:#8bd5a5;--amber:#e8c77b;--red:#f28d8d;
+}
+body{
+ background:
+ radial-gradient(ellipse at 12% 5%,#1d6b4b42,transparent 34%),
+ radial-gradient(ellipse at 88% 18%,#b88b3a24,transparent 30%),
+ radial-gradient(ellipse at 55% 100%,#0b57402e,transparent 38%),
+ #050b0a;
+}
+body:before{opacity:.16;background-image:linear-gradient(#d7c18b0b 1px,transparent 1px),linear-gradient(90deg,#d7c18b0b 1px,transparent 1px);background-size:48px 48px}
+.top{background:#07110ee0;border-bottom:1px solid #d8bd7b25;backdrop-filter:blur(24px) saturate(150%)}
+.logo:before{background:linear-gradient(145deg,#f1d58b,#a77a2e);color:#10130d;box-shadow:0 5px 24px #d2ad5b30}
+.pink{color:#e5c77e}
+.kicker{color:#d9bd78}
+.heading:after{border-color:#9acba333;background:#75c69a12;color:#a5e4b8}
+.box,.order,.statCard,.tools,.detailsModal,.notificationPanel,.newAlert{
+ background:linear-gradient(135deg,#ffffff12,#ffffff05);
+ border:1px solid #e6d4a12a;
+ box-shadow:0 22px 70px #0005,inset 0 1px #ffffff12;
+ backdrop-filter:blur(22px) saturate(145%);
+}
+.box{position:relative;overflow:hidden}
+.box:after{content:"";position:absolute;inset:-60% -30% auto auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#d6b66b20,transparent 68%);pointer-events:none}
+.box:before{color:#e1c57e}
+.field label,.paymentLabel,.orderStatus label{color:#c5b98f}
+.field input,.tools input,.tools select,.statusSelect,.deliveryRow input{
+ background:#07120fe0;border-color:#d4c18a35;color:var(--text);backdrop-filter:blur(12px)
+}
+.field input:focus,.tools input:focus,.tools select:focus,.deliveryRow input:focus{border-color:#d9bd78;box-shadow:0 0 0 3px #d9bd781c}
+.btn{background:#ffffff0b;border-color:#d8c38a40;color:#f4f0e5;backdrop-filter:blur(12px)}
+.btn:hover{background:#ffffff16;border-color:#d8bd78a8}
+.primary{background:linear-gradient(135deg,#e6cc87,#ad843d);color:#11150f;border-color:#f2d99a;font-weight:800;box-shadow:0 8px 24px #c19a4a24}
+.primary:hover{background:linear-gradient(135deg,#f4dfa5,#c49a50);color:#11150f}
+.statCard{background:linear-gradient(145deg,#ffffff13,#ffffff06)}
+.statCard b{color:#f3dfad}
+.statCard.alert b{color:#f4a1a1}
+.order:hover{border-color:#d9bd7880;transform:translateY(-2px)}
+.meta div,.detailsItem,.detailsMessage,.deliveryBox,.couponSummary,.status{
+ background:#06110ed1;border-color:#d6c18b25
+}
+.pill{border-color:#d7bc7040;background:#d7bc7014;color:#f0d99c}
+.orderId{color:#e4ca84}
+.files a{color:#e8d59e;border-color:#d5bc7545;background:#c6a04b12}
+.files a:hover{background:#c6a04b25}
+.paid{color:#8ee0a9}.unpaid{color:#f2a0a0}
+.deleteBtn{border-color:#a6535c70;color:#ffb0b0;background:#401b2270}
+.priorityBtn.active{background:#5b48265c;color:#f5d88d;border-color:#d8b969}
+.order.priorityOrder{border-color:#d8b96980;box-shadow:0 0 0 1px #d8b96920,0 18px 45px #0005}
+.detailsOverlay{background:#020806d9;backdrop-filter:blur(16px)}
+.detailsModal{background:linear-gradient(145deg,#14231eeF,#09120ff2);border-color:#d8c38a55}
+.newAlert{background:#18372bba;border-color:#8ed6a85c}
+.notificationPanel{background:#0d1b16eF}
+.deliverySaved{color:#8ee0a9}
+@media(max-width:650px){
+ .box,.order,.statCard,.detailsModal{backdrop-filter:blur(16px)}
+}
+
 </style>
 </head>
 <body>
