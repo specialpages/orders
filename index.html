@@ -108,6 +108,15 @@
 .orderBox{background:var(--lime);padding:18px;margin:22px 0}.orderBox small{display:block}.orderBox b{font:400 2rem Mono,monospace}
 .confirmCard #confirmClose{width:100%;margin-top:12px}#confirmTimer{margin-top:10px;text-align:center}
 .confirmActions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.confirmHint{font-size:.85rem;opacity:.65;margin-top:18px}
+
+/* Compact contact area while keeping both contact options */
+.contact.pad{padding:clamp(42px,5vw,64px) var(--pad)}
+.contact .head{margin-bottom:22px}
+.contact a{padding:15px 0;border-top-width:2px}
+.contact a b{font-size:clamp(1.25rem,2.8vw,2.3rem)}
+.contact .privacy{margin-top:18px;font-size:.88rem}
+@media(max-width:600px){.contact.pad{padding:38px var(--pad)}.contact a{gap:8px}.contact a b{font-size:1.2rem}}
+
 </style>
 </head>
 <body>
@@ -116,9 +125,9 @@
 <section class="hero" id="home">
 <div class="hero-copy"><h1>Websites people <em>remember.</em></h1><p>SpecialPages designs and builds websites around your business, your work or your celebration. You get a quote before anything starts.</p><div class="actions"><a class="btn primary" href="#create">Start your website →</a><a class="btn" href="#work">See our work</a></div></div>
 <div class="proofs" aria-label="Sample design concepts">
-<figure class="proof"><img src="assets/concepts/brand.jpg" alt="Skincare store concept"><figcaption class="mono">Concept: skincare store</figcaption></figure>
-<figure class="proof"><img src="assets/concepts/portfolio.jpg" alt="Designer portfolio concept"><figcaption class="mono">Concept: portfolio</figcaption></figure>
-<figure class="proof"><img src="assets/concepts/restaurant.jpg" alt="Restaurant website concept"><figcaption class="mono">Concept: restaurant</figcaption></figure>
+<figure class="proof"><img src="assets/concepts/brand.jpg" alt="Skincare store concept"><figcaption class="mono">BRANDS & ONLINE STORES</figcaption></figure>
+<figure class="proof"><img src="assets/concepts/portfolio.jpg" alt="Designer portfolio concept"><figcaption class="mono">PERSONAL PORTFOLIOS</figcaption></figure>
+<figure class="proof"><img src="assets/concepts/restaurant.jpg" alt="Restaurant website concept"><figcaption class="mono">RESTAURANTS & CAFÉS</figcaption></figure>
 </div>
 </section>
 <section class="pad" id="categories">
@@ -226,7 +235,7 @@
 </section>
 <section class="pad contact" id="contact-section">
 <div class="head"><h2>Talk to us first.</h2><p>Questions about a project or an existing request are welcome.</p></div>
-<a href="https://wa.me/919103672989" target="_blank" rel="noopener"><b>+91 91036 72989</b><span class="mono">WhatsApp ↗</span></a>
+<a href="https://wa.me/919103672989" target="_blank" rel="noopener"><b>Chat with us directly</b><span class="mono">WhatsApp ↗</span></a>
 <a href="mailto:specialpages.in@gmail.com"><b>specialpages.in@gmail.com</b><span class="mono">Email ↗</span></a>
 <p class="privacy">Files you attach are uploaded with your request. We use them to build your website and don’t publish them without your permission.</p>
 </section>
