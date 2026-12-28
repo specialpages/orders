@@ -119,6 +119,27 @@
 .contact .privacy{margin-top:18px;font-size:.88rem}
 @media(max-width:600px){.contact.pad{padding:38px var(--pad)}.contact a{gap:8px}.contact a b{font-size:1.2rem}}
 
+/* Customer order tracking: clear live progress states */
+.track-id{font:700 15px Display,sans-serif;margin-bottom:6px}
+.track-idline{font-size:14px;margin-bottom:18px;color:var(--ink)}
+.track-live{display:inline-block;margin-left:10px;padding:4px 8px;background:#e8f7e9;color:#236b39;font:700 10px Mono,monospace;letter-spacing:.06em}
+.track-timeline{display:grid;gap:0}
+.track-step{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.track-step:first-child{border-top:0}
+.track-dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e8e9ed;filter:grayscale(1);opacity:.55}
+.track-step h4{margin:2px 0 4px;font-size:14px}
+.track-step p{margin:0;font-size:12px;line-height:1.5;color:#747985}
+.track-step-state{font:700 9px Mono,monospace;text-transform:uppercase;letter-spacing:.04em;color:#9297a2;padding-top:7px}
+.track-step.done .track-dot{background:#e4f4e8;filter:none;opacity:1}
+.track-step.done h4,.track-step.current h4{color:#202a24}
+.track-step.done .track-step-state{color:#287443}
+.track-step.current{background:#f1f8ed;padding-left:10px;padding-right:10px;border-radius:8px;border-top-color:transparent}
+.track-step.current .track-dot{background:var(--lime);filter:none;opacity:1}
+.track-step.current .track-step-state{color:#385d18}
+.track-step.pending{opacity:.48}
+.track-refresh-note{margin:14px 0 0;font:10px Mono,monospace;color:#777}
+@media(max-width:520px){.track-step{grid-template-columns:30px minmax(0,1fr);gap:9px}.track-step-state{grid-column:2;padding-top:0}}
+
 </style>
 </head>
 <body>
@@ -481,39 +502,53 @@ function closeConfirm(){
 $('confirmClose').addEventListener('click',closeConfirm);
 document.querySelector('.confirmCard').addEventListener('pointerdown',e=>{if(e.target.id!=='confirmClose')stopConfirmTimer();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('confirmOverlay').style.display==='flex')closeConfirm();});
-async function trackOrder(){
+let trackedOrderTimer=null;
+let trackedOrderKey='';
+async function trackOrder(silent=false){
   const result=$('trackResult'),btn=$('trackBtn');
   const orderId=$('trackOrderId').value.trim();
   const contact=$('trackContact').value.trim();
   if(!orderId||!contact){
-    result.style.display='block';
-    result.textContent='Please enter both your Order ID and contact number.';
+    if(!silent){result.style.display='block';result.textContent='Please enter both your Order ID and contact number.';}
     return;
   }
-  btn.disabled=true; result.style.display='block'; result.textContent='Checking your order…';
+  if(!silent){btn.disabled=true;result.style.display='block';result.textContent='Checking your order…';}
   try{
     const {data,error}=await supabaseClient.rpc('get_order_status',{p_order_id:orderId,p_contact:contact});
     if(error) throw error;
     const o=Array.isArray(data)?data[0]:data;
     if(!o || !o.order_id){
       result.textContent='We couldn’t find an order matching those details. Please check your Order ID and contact number.';
+      if(trackedOrderTimer){clearInterval(trackedOrderTimer);trackedOrderTimer=null;}
       return;
     }
-    const labels={new:'🆕 New',paid:'💰 Paid',in_progress:'🛠️ In Progress',completed:'✅ Completed'};
+    const status=String(o.order_status||'new').toLowerCase();
     const steps=[
       ['new','📝','Order received','Your request has been received.'],
       ['paid','💰','Payment confirmed','Your payment has been confirmed.'],
       ['in_progress','🛠️','Creating your SpecialPage','We’re bringing your page to life. ✨'],
       ['completed','✅','SpecialPage ready','Your SpecialPage is ready! 🎉']
     ];
-    const currentIndex=Math.max(0,steps.findIndex(s=>s[0]===o.order_status));
-    result.innerHTML='<div class="track-id">Order '+o.order_id.slice(0,8).toUpperCase()+'</div><div class="track-idline">Current status · '+(labels[o.order_status]||'🆕 New')+'</div><div class="track-timeline">'+steps.map((s,i)=>'<div class="track-step '+(i<currentIndex?'done ':i===currentIndex?'done current ':'')+'"><div class="track-dot">'+s[1]+'</div><div><h4>'+s[2]+'</h4><p>'+s[3]+'</p></div></div>').join('')+'</div>';
+    const currentIndex=Math.max(0,steps.findIndex(step=>step[0]===status));
+    const statusLabels={new:'New',paid:'Payment confirmed',in_progress:'In progress',completed:'Completed'};
+    result.innerHTML='<div class="track-id">Order '+String(o.order_id).slice(0,8).toUpperCase()+'</div>'+
+      '<div class="track-idline">Current status · <strong>'+((statusLabels[status])||'New')+'</strong><span class="track-live">LIVE STATUS</span></div>'+
+      '<div class="track-timeline">'+steps.map((step,i)=>{
+        const state=i<currentIndex?'done':i===currentIndex?'current':'pending';
+        const note=state==='pending'?'Waiting for this step':step[3];
+        return '<div class="track-step '+state+'"><div class="track-dot">'+step[1]+'</div><div><h4>'+step[2]+'</h4><p>'+note+'</p></div><span class="track-step-state">'+(state==='done'?'Completed':state==='current'?'Current':'Upcoming')+'</span></div>';
+      }).join('')+'</div><p class="track-refresh-note">Status refreshes automatically while this page is open.</p>';
+    if(status==='completed'&&trackedOrderTimer){clearInterval(trackedOrderTimer);trackedOrderTimer=null;}
   }catch(e){
     console.error(e);
-    result.textContent='Unable to check the order right now. Please try again in a moment.';
-  }finally{btn.disabled=false}
+    if(!silent)result.textContent='Unable to check the order right now. Please try again in a moment.';
+  }finally{if(!silent)btn.disabled=false}
 }
-if($('trackBtn')){$('trackBtn').onclick=trackOrder;$('trackContact').addEventListener('keydown',e=>{if(e.key==='Enter')trackOrder()});}
+if($('trackBtn')){$('trackBtn').onclick=()=>{
+  trackOrder();
+  if(trackedOrderTimer)clearInterval(trackedOrderTimer);
+  trackedOrderTimer=setInterval(()=>trackOrder(true),15000);
+};$('trackContact').addEventListener('keydown',e=>{if(e.key==='Enter')$('trackBtn').click()});$('trackOrderId').addEventListener('input',()=>{if(trackedOrderTimer){clearInterval(trackedOrderTimer);trackedOrderTimer=null;}});$('trackContact').addEventListener('input',()=>{if(trackedOrderTimer){clearInterval(trackedOrderTimer);trackedOrderTimer=null;}});}
 const whatsappPay=document.getElementById('whatsappPay');
 if(whatsappPay){
   whatsappPay.href='https://wa.me/919103672989?text='+encodeURIComponent('Hi SpecialPages! ❤️ I want to order a SpecialPage. Please send me the payment details.');
