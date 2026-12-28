@@ -384,6 +384,16 @@ main{color:#f7f3e8}
 @media(max-width:850px){.dashStatGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashAnalytics{grid-template-columns:1fr}}
 @media(max-width:600px){.dashTopline{align-items:flex-start;flex-direction:column}.dashActions{width:100%}.dashActions .btn{flex:1}.dashStatGrid{gap:8px}.dashMetric{padding:14px}.dashMetric strong{font-size:22px}.dashPanel,.ordersSection{padding:15px;border-radius:15px}#dashboard .tools{grid-template-columns:1fr}.panelHeading{flex-wrap:wrap}.panelTag{display:none}}
 
+
+/* Reference-inspired light SaaS analytics dashboard */
+.referenceDashboard{display:grid!important;grid-template-columns:218px minmax(0,1fr);gap:0;min-height:calc(100vh - 110px);background:#f5f6fb;border:1px solid #e8eaf1;border-radius:18px;overflow:hidden;color:#24283a;box-shadow:0 18px 55px #0c18300d}
+.referenceDashboard.hidden{display:none!important}
+.refSidebar{background:#fff;border-right:1px solid #eaecf2;padding:23px 14px;display:flex;flex-direction:column;min-width:0}
+.refBrand{display:flex;align-items:center;gap:9px;padding:0 6px 28px;color:#252940;font:800 15px Manrope,sans-serif;letter-spacing:-.04em}.refBrand>span{width:31px;height:31px;border-radius:9px;background:#3034dc;color:#fff;display:grid;place-items:center}.refBrand small{display:block;font:700 8px "DM Sans",sans-serif;letter-spacing:.13em;color:#a0a5b3;margin-top:3px}
+.refNavLabel{font-size:8px;letter-spacing:.14em;font-weight:800;color:#a3a8b5;padding:12px 9px 8px}.refNav{border:0;background:transparent;color:#7c8294;border-radius:9px;text-align:left;padding:11px 10px;margin:2px 0;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600}.refNav span{flex:1}.refNav b{font-size:9px;background:#eff0ff;color:#4b4ed2;padding:3px 7px;border-radius:20px}.refNav.active{background:#eff0ff;color:#383bd6}.refProfile{margin-top:auto;border-top:1px solid #eef0f5;padding:16px 5px 0;display:flex;align-items:center;gap:9px}.refProfile>span{width:30px;height:30px;border-radius:50%;background:#e9eaff;color:#3e40d1;display:grid;place-items:center;font-weight:800}.refProfile b{display:block;font-size:10px;color:#34384b}.refProfile small{font-size:9px;color:#9ba0ae}
+.refMain{min-width:0;background:#f7f8fc;padding:24px 26px 38px}.refMain .dashTopline{margin:0 0 20px}.refMain .dashTitle{color:#25293e;font-size:clamp(25px,3vw,35px)}.refMain .dashLead{color:#9298a8}.refMain .dashActions{display:flex;gap:8px}.refMain .dashStatGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.refMain .dashMetric{background:#fff;border:1px solid #e9ebf2;border-radius:13px;padding:15px;box-shadow:0 3px 12px #17254a08}.refMain .metricHead{color:#858b9b;font-size:10px}.refMain .metricIcon{background:#eff0ff;color:#4c4fd3}.refMain .dashMetric strong{color:#25293e;font-size:26px}.refMain .dashMetric small{color:#a0a5b2}.refMain .dashAnalytics{grid-template-columns:minmax(0,1.6fr) minmax(220px,.8fr);gap:12px;margin-top:13px}.refMain .dashPanel{background:#fff;border:1px solid #e9ebf2;border-radius:14px;box-shadow:0 3px 12px #17254a08}.refMain .panelEyebrow{color:#6669dc}.refMain .dashPanel h2,.refMain .ordersSectionHead h2{color:#292d42}.refMain .dashPanel p,.refMain .ordersSectionHead p{color:#9ba0ae}.refMain .panelTag{background:#f5f6fb;color:#858b9b}.refMain .chartSummary strong{color:#292d42}.refMain .chartSummary span{color:#9ba0ae}.refMain .pipelineBreakdown .pipelineRow{color:#6f7689}.refMain .ordersSection{margin-top:22px}.refMain .tools{background:#fff;border:1px solid #e9ebf2;border-radius:12px;padding:10px;box-shadow:none}.refMain .tools input,.refMain .tools select{background:#fafbfe;border-color:#eaecf2;color:#4d5366}.refMain .order{background:#fff;border:1px solid #e9ebf2;box-shadow:0 4px 14px #17254a08;color:#34394d}.refMain .order h3{color:#25293e}.refMain .meta div,.refMain .detailsItem,.refMain .detailsMessage,.refMain .deliveryBox,.refMain .couponSummary{background:#fafbfe;border-color:#edf0f5;color:#555d70}.refMain .meta span{color:#42495d}.refMain .meta small,.refMain .paymentLabel,.refMain .orderStatus label{color:#9298a8}.refMain .btn{background:#f5f6fb;border-color:#e5e8f0;color:#4c5368}.refMain .primary{background:#3034dc;border-color:#3034dc;color:white}.refMain .pill{background:#eff0ff;border-color:#e0e1ff;color:#4e50c8}.refMain .files a{background:#f2f3ff;border-color:#e2e3ff;color:#4e50c8}.refMain .statusSelect,.refMain .deliveryRow input{background:#fff;border-color:#e5e8f0;color:#454b60}.refMain .newAlert{background:#eff8f2;border-color:#d8ecdf;color:#326a49}.refMain .notificationPanel{background:#fff;color:#34394d}.refMain .browserNotice{color:#969cac}
+@media(max-width:950px){.referenceDashboard{grid-template-columns:175px minmax(0,1fr)}.refMain{padding:18px}.refMain .dashStatGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.refMain .dashAnalytics{grid-template-columns:1fr}}
+@media(max-width:650px){.referenceDashboard{grid-template-columns:1fr}.refSidebar{display:none}.refMain{padding:15px 11px}.refMain .dashTopline{align-items:flex-start;flex-direction:column}.refMain .dashActions{width:100%}.refMain .dashStatGrid{gap:8px}.refMain .dashMetric{padding:12px}.refMain .dashMetric strong{font-size:22px}.refMain .tools{grid-template-columns:1fr}.refMain .ordersSectionHead{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -418,7 +428,18 @@ main{color:#f7f3e8}
   </aside>
 </section>
 
-<section id="dashboard" class="hidden">
+<section id="dashboard" class="hidden referenceDashboard">
+ <aside class="refSidebar">
+  <div class="refBrand"><span>S</span><b>specialpages<small>OWNER WORKSPACE</small></b></div>
+  <div class="refNavLabel">OVERVIEW</div>
+  <button class="refNav active" data-ref-nav="overview" type="button">⌂ <span>Home</span></button>
+  <button class="refNav" data-ref-nav="orders" type="button">▤ <span>Orders</span><b id="sideOrderCount">0</b></button>
+  <button class="refNav" data-ref-nav="payments" type="button">₹ <span>Payments</span></button>
+  <div class="refNavLabel">WORKSPACE</div>
+  <button class="refNav" data-ref-nav="notifications" type="button">♧ <span>Notifications</span></button>
+  <div class="refProfile"><span>S</span><div><b>SpecialPages</b><small>Admin account</small></div></div>
+ </aside>
+ <div class="refMain">
 <div class="dashTopline">
  <div><div class="kicker">SPECIALPAGES / BUSINESS OVERVIEW</div><h1 class="dashTitle">Your business, at a glance.</h1><p class="dashLead">A live view of enquiries, payments and projects.</p></div>
  <div class="dashActions"><button id="notifyBtn" class="btn notificationBell">♧ Notifications <span id="notifDot" class="notifDot"></span></button><button id="refresh" class="btn">↻ Refresh</button></div>
@@ -453,6 +474,7 @@ main{color:#f7f3e8}
  <div id="notificationPanel" class="notificationPanel"><div><b id="notificationTitle">New order received</b><br><span id="notificationText">A new customer order is waiting.</span></div><button id="clearNotifications" class="btn">Clear</button></div>
  <div id="orders" class="orders"></div>
 </div>
+ </div>
 </section>
 </main>
 </div>
@@ -857,6 +879,13 @@ async function loadMedia(orderId,target){
  }catch(e){target.innerHTML='<span class="muted">Media error: '+esc(e.message)+'</span>'}
 }
 
+document.querySelectorAll("[data-ref-nav]").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll("[data-ref-nav]").forEach(x=>x.classList.remove("active"));btn.classList.add("active");
+ const view=btn.dataset.refNav;
+ if(view==="orders"||view==="payments"){document.querySelector(".ordersSection").scrollIntoView({behavior:"smooth"});if(view==="payments")document.getElementById("paymentFilter").value="unpaid";else document.getElementById("paymentFilter").value="all";renderOrders();}
+ else if(view==="notifications")document.getElementById("notificationPanel").scrollIntoView({behavior:"smooth"});
+ else window.scrollTo({top:0,behavior:"smooth"});
+}));
 document.getElementById("login").onclick=login;
 document.getElementById("password").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
 document.getElementById("refresh").onclick=loadOrders;
