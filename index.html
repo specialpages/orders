@@ -106,6 +106,7 @@
 .confirmCard{width:min(520px,100%);max-height:92vh;overflow:auto;background:var(--white);padding:34px}
 .confirmCard h2{font-size:2.4rem;margin-bottom:14px}
 .orderBox{background:var(--lime);padding:18px;margin:22px 0}.orderBox small{display:block}.orderBox b{font:400 2rem Mono,monospace}
+.confirmCard #confirmClose{width:100%;margin-top:12px}#confirmTimer{margin-top:10px;text-align:center}
 .confirmActions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.confirmHint{font-size:.85rem;opacity:.65;margin-top:18px}
 </style>
 </head>
@@ -244,6 +245,8 @@
       <button class="btn" id="confirmCopy">Copy Order ID</button>
       
     </div>
+    <button class="btn" id="confirmClose" type="button">Close</button>
+    <p class="mono" id="confirmTimer" aria-live="off"></p>
     <p class="confirmHint">No payment is due until we confirm your project scope and quote.</p>
   </div>
 </div>
@@ -413,6 +416,7 @@ $('submitBtn').addEventListener('click',async()=>{
     $('confirmOrderId').textContent=shortId;
     $('confirmWhatsApp').href=waLink;
     $('confirmOverlay').style.display='flex';
+    startConfirmTimer(shortId);
     $('confirmCopy').onclick=async()=>{try{await navigator.clipboard.writeText(shortId);$('confirmCopy').textContent='Copied ✓';}catch(e){$('confirmCopy').textContent='Copy manually: '+shortId;}};
     
     status.textContent='Request received successfully.';
@@ -423,6 +427,31 @@ $('submitBtn').addEventListener('click',async()=>{
     submit.disabled=false;
   }
 });
+let confirmTick=null,lastOrderId='';
+// Closes the confirmation by itself; touching the box cancels the countdown so the Order ID can be copied
+function startConfirmTimer(id){
+  lastOrderId=id;
+  let left=20;
+  $('confirmCopy').textContent='Copy Order ID';
+  const show=()=>$('confirmTimer').textContent='Closes in '+left+' seconds';
+  show();
+  clearInterval(confirmTick);
+  confirmTick=setInterval(()=>{if(--left<=0)closeConfirm();else show();},1000);
+}
+function stopConfirmTimer(){clearInterval(confirmTick);$('confirmTimer').textContent='';}
+function closeConfirm(){
+  stopConfirmTimer();
+  $('confirmOverlay').style.display='none';
+  ['customerName','contact','name','message','request','occasionDate','photos','videos','audio'].forEach(i=>$(i).value='');
+  $('messageCount').textContent='0';
+  $('submitBtn').disabled=false;
+  $('submitBtn').textContent='Send my request ↗';
+  showStep(1);
+  $('submitStatus').textContent='Request sent. Your Order ID is '+lastOrderId+'.';
+}
+$('confirmClose').addEventListener('click',closeConfirm);
+document.querySelector('.confirmCard').addEventListener('pointerdown',e=>{if(e.target.id!=='confirmClose')stopConfirmTimer();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('confirmOverlay').style.display==='flex')closeConfirm();});
 async function trackOrder(){
   const result=$('trackResult'),btn=$('trackBtn');
   const orderId=$('trackOrderId').value.trim();
