@@ -360,6 +360,12 @@ main{color:#f7f3e8}
     <div class="field"><label for="email">EMAIL</label><input id="email" type="email" autocomplete="username" placeholder="Your admin email"></div>
     <div class="field"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="Your admin password"></div>
     <button id="login" class="btn primary">Sign in to dashboard <span aria-hidden="true">↗</span></button>
+    <button id="forgotPassword" type="button" class="btn" style="width:100%;margin-top:10px">Forgot password?</button>
+    <div id="recoveryPanel" class="hidden" style="margin-top:16px">
+      <div class="field"><label for="newPassword">NEW PASSWORD</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="Enter a new password"></div>
+      <div class="field"><label for="confirmPassword">CONFIRM NEW PASSWORD</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Enter it again"></div>
+      <button id="saveNewPassword" type="button" class="btn primary" style="width:100%">Save new password</button>
+    </div>
     <div id="status" class="status">Ready. Enter your Supabase admin email and password.</div>
   </div>
   <aside class="info-content login auth-info" aria-hidden="true">
@@ -424,6 +430,52 @@ try{
   db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
   status("Supabase connection is ready. Enter your login details.");
 }catch(e){status("SETUP ERROR:\n"+e.message)}
+
+function showRecoveryForm(){
+ document.getElementById("recoveryPanel").classList.remove("hidden");
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("forgotPassword").classList.add("hidden");
+ document.getElementById("password").closest(".field").classList.add("hidden");
+ status("Choose a new password for your SpecialPages admin account.");
+}
+if(db){
+ db.auth.onAuthStateChange((event)=>{
+   if(event==="PASSWORD_RECOVERY") showRecoveryForm();
+ });
+}
+document.getElementById("forgotPassword").addEventListener("click",async()=>{
+ const email=document.getElementById("email").value.trim();
+ if(!email){status("Enter your admin email address first.");document.getElementById("email").focus();return}
+ const btn=document.getElementById("forgotPassword");btn.disabled=true;
+ status("Sending password reset email…");
+ try{
+   const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:"https://specialpages.vercel.app/admin.html"});
+   if(error)throw error;
+   status("Password reset email sent. Open the newest email and use its link to return here.");
+ }catch(e){status("RESET EMAIL ERROR:\\n"+(e.message||String(e)));}
+ finally{btn.disabled=false}
+});
+document.getElementById("saveNewPassword").addEventListener("click",async()=>{
+ const password=document.getElementById("newPassword").value;
+ const confirm=document.getElementById("confirmPassword").value;
+ if(password.length<8){status("Use a password with at least 8 characters.");return}
+ if(password!==confirm){status("The passwords do not match.");return}
+ const btn=document.getElementById("saveNewPassword");btn.disabled=true;status("Updating your password…");
+ try{
+   const {error}=await db.auth.updateUser({password});
+   if(error)throw error;
+   await db.auth.signOut();
+   document.getElementById("recoveryPanel").classList.add("hidden");
+   document.getElementById("password").closest(".field").classList.remove("hidden");
+   document.getElementById("login").classList.remove("hidden");
+   document.getElementById("forgotPassword").classList.remove("hidden");
+   document.getElementById("password").value="";
+   document.getElementById("newPassword").value="";
+   document.getElementById("confirmPassword").value="";
+   status("Password updated successfully. Sign in with your new password.");
+ }catch(e){status("PASSWORD UPDATE ERROR:\\n"+(e.message||String(e)));}
+ finally{btn.disabled=false}
+});
 
 async function login(){
  const email=document.getElementById("email").value.trim();
