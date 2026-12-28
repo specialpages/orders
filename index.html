@@ -716,6 +716,19 @@ section{padding-top:82px;padding-bottom:82px}
 @media(max-width:900px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-card{min-height:290px}}
 @media(max-width:600px){section{padding:72px 5%}.hero{min-height:88svh!important}.hero h1{font-size:clamp(3.2rem,15vw,4.4rem)!important}.category-grid{grid-template-columns:1fr 1fr;gap:10px}.category-card{min-height:225px;border-radius:17px!important}.category-index{top:10px;left:10px;font-size:.44rem!important;padding:6px 7px}.category-card h3{left:12px;right:12px;bottom:34px;font-size:1.05rem!important}.category-link{left:12px;bottom:13px;font-size:.46rem!important}.demo-grid{grid-template-columns:1fr}.demo-card{min-height:130px;padding:22px!important}.strip-inner>strong{font-size:.66rem}.studio-strip{padding:16px 5%!important}.stats{margin-top:38px;gap:16px}.stats b{font-size:1rem}.order-shell{border-radius:20px}}
 
+
+/* Refined hero service callouts */
+.floating-note{top:52px;left:-22px;display:flex;align-items:center;gap:12px;padding:15px 18px;border-radius:13px;transform:rotate(-3deg);box-shadow:0 18px 42px #20385820;min-width:220px}
+.floating-note .float-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:10px;background:#edf3ff;color:#245bd7;font-size:18px}
+.floating-note small,.art-tag small{display:block;font-size:8px;letter-spacing:.13em;color:#8491a5;font-weight:800;margin-bottom:5px}
+.floating-note strong,.art-tag strong{display:block;font-size:12px;color:#1d2b43;letter-spacing:-.02em}
+.floating-note p{font-size:9px;line-height:1.4;color:#748197;margin:4px 0 0}
+.art-tag{right:-8px;bottom:35px;display:flex;align-items:center;gap:11px;padding:13px 16px;border-radius:13px;transform:rotate(3deg);box-shadow:0 18px 42px #20385820}
+.art-tag .tag-check{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#eaf4ef;color:#28734e;font-size:17px}
+.art-tag small{margin-bottom:4px}.art-tag strong{font-size:11px}
+@media(max-width:900px){.floating-note{left:-5px;top:28px}.art-tag{right:0;bottom:20px}}
+@media(max-width:600px){.floating-note{left:0;top:12px;min-width:190px;padding:11px 13px}.floating-note p{font-size:8px}.art-tag{right:0;bottom:8px;padding:10px 12px}}
+
 </style>
 </head>
 <body>
@@ -727,7 +740,7 @@ section{padding-top:82px;padding-bottom:82px}
 <p>Bold, modern websites that help businesses stand out, earn trust and turn more visitors into customers.</p>
 <div class="hero-actions"><a class="btn primary" href="#create">Start your project <span aria-hidden="true">↗</span></a></div>
 <div class="hero-proof"><div class="proof-mark">✳</div><div><strong>Built around your ambition.</strong><span>Custom design · Mobile-first · Made to connect</span></div></div>
-</div><div class="hero-art" aria-label="Illustrative website design concepts"><div class="art-orbit"></div><div class="floating-note"><span>✦</span> Made to stand out</div><div class="art-window art-window-back"><div class="art-browser"><i></i><i></i><i></i><small>studio / preview</small></div><div class="art-back-body"><span>THE NEXT CHAPTER</span><strong>Objects<br>of desire.</strong><div class="art-circle"></div></div></div><div class="art-window art-window-front"><div class="art-browser"><i></i><i></i><i></i><small>yourbrand / home</small></div><div class="art-front-body"><div class="art-mini-nav">ATELIER <span>Menu ↗</span></div><div class="art-portrait"></div><span class="art-overline">DESIGN THAT MOVES PEOPLE</span><strong>Different<br>by design<span>.</span></strong><div class="art-mini-footer">DISCOVER THE COLLECTION <span>↗</span></div></div></div><div class="art-tag">✳ &nbsp; Crafted for your brand</div></div></div>
+</div><div class="hero-art" aria-label="Illustrative website design concepts"><div class="art-orbit"></div><div class="floating-note"><span class="float-icon">✳</span><div><small>WHAT WE CREATE</small><strong>Websites with purpose</strong><p>For brands, businesses & big moments.</p></div></div><div class="art-window art-window-back"><div class="art-browser"><i></i><i></i><i></i><small>studio / preview</small></div><div class="art-back-body"><span>THE NEXT CHAPTER</span><strong>Objects<br>of desire.</strong><div class="art-circle"></div></div></div><div class="art-window art-window-front"><div class="art-browser"><i></i><i></i><i></i><small>yourbrand / home</small></div><div class="art-front-body"><div class="art-mini-nav">ATELIER <span>Menu ↗</span></div><div class="art-portrait"></div><span class="art-overline">DESIGN THAT MOVES PEOPLE</span><strong>Different<br>by design<span>.</span></strong><div class="art-mini-footer">DISCOVER THE COLLECTION <span>↗</span></div></div></div><div class="art-tag"><span class="tag-check">↗</span><span><small>YOUR IDEA, ONLINE</small><strong>Designed around you</strong></span></div></div></div>
 <div class="hero-bottom wrap"><span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span><span>STRATEGY / DESIGN / DEVELOPMENT</span></div></section>
 <section class="studio-strip" aria-label="Studio services"><div class="wrap strip-inner"><span>MORE THAN JUST A WEBSITE</span><strong>Distinctive design</strong><b>✳</b><strong>Seamless experience</strong><b>✳</b><strong>Purposeful results</strong></div></section>
 <section class="category-section" id="categories"><div class="wrap">
